@@ -42,14 +42,39 @@ def number_vertices(graph):
 
 # vérifications exercice 2 : 
 
-print(   number_vertices(G) == 6
+print(number_vertices(G) == 6
 and number_vertices(g2ref) == 6
 and number_vertices(g3ref) == 7)
 
 
 ### exercice 3 : 
+def reachables(graph, s):       #en partant de s
+    visites = set()     #un dico sans les values, que les clés d'entrée. #
+    a_visiter = {s}         #set encore 
+    while a_visiter :            #tant que non vide ie while len >0 : 
+        sommet = a_visiter.pop()        #on l'enlève et on le store : il n'est plus à visiter
+        visites.add(sommet)
+        for voisin in graph[sommet] :        #vérifier ici
+            if voisin not in visites :
+                a_visiter.add(voisin)
+    return visites
 
 
+G_expected_reachables = [
+    ('a', {'a', 'b', 'c', 'd', 'e', 'f'}),
+    ('b', {'b', 'd', 'e', 'f'}),
+    ('c', {'c', 'd', 'e', 'f'}),
+    ('d', {'d', 'e', 'f'}),
+    ('e', {'e', 'f'}),
+    ('f', {'f'}),
+]
 
-
+# on vérifie pour chacun qu'on
+# obtient bien le résultat attendu
+for (vertex, expected_reachables) in G_expected_reachables:
+    computed = reachables(G, vertex)
+    if computed != expected_reachables:
+        print(f"ERROR since {vertex}: found {computed} != {expected_reachables}")
+    else:
+        print(f"OK since {vertex} → {computed}")
 
