@@ -78,3 +78,51 @@ for (vertex, expected_reachables) in G_expected_reachables:
     else:
         print(f"OK since {vertex} → {computed}")
 
+
+import math 
+
+def shortest_distance(graph, v1, v2):
+    if v1 == v2:
+        return 0
+
+    visited = {v1: 0}
+    while True:
+        edges = set()
+        for s, adj in graph.items():
+            if s not in visited:
+                continue
+            for d, w in adj.items():
+                if d not in visited:
+                    edges.add((s, d, w))
+
+        if not edges:
+            return None
+
+        # là on va cherche l'arrête qui minimise marque(s)+ w
+        shortest_length = math.inf              ### AHHHH comment on fait l'infini ?
+        shortest_vertex = None
+        for s, d, w in edges:
+            length = visited[s] + w
+            if length < shortest_length:        #on fait la compet comme dans la vidéo
+                shortest_length = length
+                shortest_vertex = d
+
+        # on marque le sommet correspondant
+        visited[shortest_vertex] = shortest_length
+
+        #si c'est là qu'on va c'est banger
+        if shortest_vertex == v2:
+            return shortest_length
+
+
+
+# vérifiez que G est bien toujours notre graphe de référence
+print(f"G vaut {G}")
+
+# doit renvoyer True
+
+print(shortest_distance(G, 'a', 'f') == 23)
+
+print(shortest_distance(G, 'a', 'e') == 20)
+
+print(shortest_distance(G, 'c', 'b') is None)
